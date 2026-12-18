@@ -2,7 +2,7 @@
 
 ## Download
 
-**Latest package:** [Releases →](../../releases/latest) — download `TWG-Audit-Tool-3.3.5-arm64-submission.zip`
+**Latest package:** [Releases →](https://github.com/brunocurado/twg-audit-tool-macos/releases/latest) — download `TWG-Audit-Tool-3.3.5-arm64-submission.zip`
 
 SHA-256 of the current zip: `8d0ac7cd2d3b61a189d38f853340a71ff10705f36acf4cb4eb47a07443f26a41`
 
