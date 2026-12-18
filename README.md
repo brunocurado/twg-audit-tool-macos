@@ -4,12 +4,12 @@
 
 **Latest package:** [Releases →](https://github.com/brunocurado/twg-audit-tool-macos/releases/latest) — download `TWG-Audit-Tool-3.3.5-arm64-submission.zip`
 
-SHA-256 of the current zip: `8d0ac7cd2d3b61a189d38f853340a71ff10705f36acf4cb4eb47a07443f26a41`
+SHA-256 of the current zip: `918e80c8ec44e4943111ddab227f4222714f5f8ba2d21d92fbc55104ac0fbf15`
 
 ---
 
 
-**Package for internal approval — 17 December 2026**
+**Package for internal approval — 18 December 2026**
 
 ## Why this exists
 
@@ -39,6 +39,7 @@ Two more things in the current build are already broken:
 - `TWG-Audit-Tool.app/` — the rebuilt application (arm64).
 - `tools/build.py`, `tools/entitlements.plist` — the repack/sign script and entitlements
   used to produce the bundle (for review; inputs are listed under "Rebuild").
+- `tools/ui/glass.css`, `tools/ui/glass.js` — the Liquid Glass presentation layer.
 
 ## What was changed
 
@@ -55,11 +56,12 @@ same login, system collection, network test, report format and submission code.
 | Update check | GitHub `briantwg/at` → 404, error dialog every launch | removed |
 | Electrolytic SDK | unreachable, retries every 5 s | inert stub (no network) |
 | Signing | Developer ID (Team KSG336AM3W), notarized | ad-hoc + hardened runtime (not notarized) |
+| Interface | original flat teal/white UI | **Liquid Glass** refresh (presentation only, see below) |
 
-### app.asar — 2 files of 278 differ; the other 276 are byte-identical
+### app.asar — 5 files differ (3 modified, 2 added); the other 275 original files are byte-identical
 
 - Original `app.asar` SHA-256: `37149349aacfbb2afb9ae8491b87522946949b89e41fc54f7b4b418f30a55352`
-- Rebuilt `app.asar` SHA-256: `887b5e7bac04153d9a3e4a27a5417a66491e97d030c745e5e1898ae1670d640f`
+- Rebuilt `app.asar` SHA-256: `85796fcd40dc4db84f5c7f03d1b4d6d5823e4dc5bdcb5d375f4ea745565e9527`
 
 1. `background.js` (Electron main process) — three string-level edits:
    - `w.setFeedURL({provider:"github",repo:"at",owner:"briantwg"})` → `void 0`
@@ -72,6 +74,27 @@ same login, system collection, network test, report format and submission code.
    x86_64 Mach-O → the official `keytar` v7.9.0 N-API v3 darwin-arm64 prebuild
    (github.com/atom/node-keytar, tag v7.9.0). Same keytar version and API; keychain
    service and account names unchanged (`AuditToolCredentials`).
+3. `index.html` — linked the Liquid Glass stylesheet/script after the original CSS.
+4. `css/glass.css` (new) and `js/glass.js` (new) — the Liquid Glass presentation layer.
+5. `background.js` — the main window now also requests native vibrancy (see below).
+
+### Liquid Glass interface refresh (18 Dec 2026)
+
+A purely presentational pass over the existing screens; no application logic, endpoint,
+report format or storage was touched.
+
+- `css/glass.css` (new, loaded after the original stylesheet): translucent glass cards,
+  capsule buttons, glass inputs and checkbox, SF Pro typography, frosted results title
+  bar and new ocean-glass gradients; the old login cover photograph is replaced by the
+  gradient panel. All copy and layout structure stay as they were.
+- `js/glass.js` (new, ~30 lines): keeps the password "eye" button centred on the
+  password field after the layout change.
+- `background.js`: the main BrowserWindow is created with `transparent: true`,
+  `vibrancy: "hud"`, `visualEffectState: "active"`, `backgroundColor: "#00000000"`, so
+  the window uses the native macOS vibrancy material behind the page.
+- Window size (480×624), routes, states and flows are unchanged. The results document
+  (and the exported PDF) keep the original layout.
+- The layer is separable: `build.py --no-glass` builds the same package without it.
 
 ### Electron runtime and Info.plist
 
@@ -111,6 +134,8 @@ same login, system collection, network test, report format and submission code.
 - The live report submission was NOT exercised from this rebuild (it would create a
   real audit record). The submission code path itself is unchanged.
 - Launch logs show no update check and no Electrolytic activity with the rebuild.
+- Liquid Glass build re-checked 18 Dec 2026: landing, login, progress (step) and results
+  screens reviewed with the native vibrancy on; the goHome → preview-window flow works.
 
 ## For TalentWorldGroup to finish
 
@@ -134,10 +159,12 @@ Inputs:
 - `electron-v45.8.1-darwin-arm64.zip` (URL and SHA-256 above)
 - `keytar-v7.9.0-napi-v3-darwin-arm64.tar.gz` (github.com/atom/node-keytar/releases/tag/v7.9.0)
 
-`tools/build.py` reads the original asar, applies the three `background.js` edits,
-swaps `keytar.node`, writes the asar with per-file integrity, copies Electron.app with
-renamed helpers and the original icon, updates Info.plist (bundle fields, usage
-descriptions, `ElectronAsarIntegrity`), and signs ad-hoc inside-out (hardened runtime +
+`tools/build.py` reads the original asar, applies the `background.js` edits (updater,
+Electrolytic, vibrancy), injects the Liquid Glass layer from `tools/ui/` into the asar
+(`css/glass.css`, `js/glass.js` and the `index.html` link), swaps `keytar.node`, writes
+the asar with per-file integrity, copies Electron.app with renamed helpers and the
+original icon, updates Info.plist (bundle fields, usage descriptions,
+`ElectronAsarIntegrity`), and signs ad-hoc inside-out (hardened runtime +
 `tools/entitlements.plist`).
 
 ```bash

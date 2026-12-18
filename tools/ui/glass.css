@@ -1,0 +1,583 @@
+/* ==========================================================================
+   TWG Audit Tool — Liquid Glass refresh (macOS Tahoe era)
+   Camada de estilo carregada depois do CSS original (app.4b7afae2.css).
+   Tudo aqui é override: nenhum markup ou lógica da app é alterado.
+   ========================================================================== */
+
+/* ---------- Shell / janela ---------- */
+
+html, body {
+  background: transparent !important;
+}
+
+#app {
+  position: relative;
+  width: 480px;
+  max-width: 480px;
+  height: 624px;
+  max-height: 624px;
+  border-radius: 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 6% -10%, rgba(120,229,255,.30) 0%, rgba(120,229,255,0) 55%),
+    radial-gradient(95% 75% at 104% 4%, rgba(30,136,178,.48) 0%, rgba(30,136,178,0) 60%),
+    radial-gradient(120% 85% at 50% 118%, rgba(2,14,24,.55) 0%, rgba(2,14,24,0) 62%),
+    linear-gradient(168deg, rgba(12,52,74,.80) 0%, rgba(8,35,51,.83) 48%, rgba(4,21,32,.88) 100%) !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.10), inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+#app, #app * {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Helvetica Neue", Arial, sans-serif !important;
+}
+
+/* ---------- 1. Pré-login: "Before You Start" ---------- */
+
+#app #wrapper {
+  background: transparent !important;
+  padding: 28px 24px !important;
+  height: 624px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#app #wrapper .title {
+  margin-bottom: 24px !important;
+  padding-left: 0 !important;
+  text-align: left;
+}
+
+#app #wrapper .title h2 {
+  font-size: 30px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.025em;
+  color: #fff !important;
+  text-align: left;
+  padding: 0 4px;
+}
+
+#app #wrapper .title h2::after {
+  width: 100% !important;
+  height: 1px !important;
+  top: 12px !important;
+  margin: 0 !important;
+  background: linear-gradient(90deg, rgba(255,255,255,.30), rgba(255,255,255,0)) !important;
+}
+
+#app #wrapper .main-wrapper {
+  flex: 1;
+}
+
+#app #wrapper .sections {
+  width: 100%;
+}
+
+#app #wrapper .info {
+  margin-bottom: 10px !important;
+  padding: 12px 14px !important;
+  align-items: center;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.05));
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 12px 26px -18px rgba(0,0,0,.7);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+#app #wrapper .icons {
+  flex: 0 0 58px !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#app #wrapper .icons img {
+  width: 28px !important;
+  height: 28px !important;
+  padding: 11px;
+  box-sizing: content-box;
+  border-radius: 15px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+  object-fit: contain;
+}
+
+#app #wrapper .section {
+  width: auto !important;
+  flex: 1 !important;
+  padding-left: 6px !important;
+}
+
+#app #wrapper .section h3 {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: -.01em;
+  margin-bottom: 3px !important;
+}
+
+#app #wrapper .section p {
+  font-size: 12px !important;
+  line-height: 16px !important;
+  font-weight: 400 !important;
+  color: rgba(235,247,252,.64) !important;
+}
+
+#app #wrapper .btn {
+  margin-top: 16px !important;
+  padding-left: 0 !important;
+}
+
+#app #wrapper .btn button {
+  width: 100% !important;
+  height: 46px !important;
+  border-radius: 23px !important;
+  border: 1px solid rgba(255,255,255,.30) !important;
+  background: linear-gradient(180deg, #37a6c9 0%, #0e5d7e 100%) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  font-size: 15px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.28),
+    0 16px 30px -14px rgba(40,170,210,.55) !important;
+  transition: filter .15s ease, transform .12s ease;
+}
+
+#app #wrapper .btn button:hover {
+  background: linear-gradient(180deg, #3fb0d4 0%, #11698d 100%) !important;
+  color: #fff !important;
+  filter: brightness(1.04);
+}
+
+#app #wrapper .btn button:active {
+  transform: scale(.985);
+}
+
+/* ---------- 2. Login: capa + cartão de vidro ---------- */
+
+#app .main_wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 624px;
+  background: transparent;
+}
+
+#app .main_wrapper > .cover {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: auto !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+#app .main_wrapper > .login {
+  flex: 0 0 auto;
+  height: auto !important;
+  width: 100% !important;
+  background: transparent !important;
+  padding: 0 20px 20px;
+  box-sizing: border-box;
+}
+
+#app .cover .content {
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 18px 26px 10px;
+  box-sizing: border-box;
+}
+
+#app .cover .login_close {
+  top: 14px !important;
+  right: 14px !important;
+  width: 26px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  border-radius: 50%;
+  background: rgba(255,255,255,.08) !important;
+  border: 1px solid rgba(255,255,255,.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#app .cover .login_close:hover {
+  background: rgba(255,255,255,.2) !important;
+}
+
+#app .cover .login_close .network_span {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+#app .cover .logo {
+  width: 236px !important;
+  margin: 22px auto 18px !important;
+  display: block;
+}
+
+#app .cover .welcome {
+  height: auto !important;
+  width: 100% !important;
+}
+
+#app .cover .welcome .title {
+  margin-bottom: 8px !important;
+  font-size: 19px !important;
+}
+
+#app .cover .welcome .title > a {
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  color: rgba(255,255,255,.96) !important;
+  letter-spacing: -.01em;
+}
+
+#app .cover .text,
+#app .cover .prompt {
+  padding-left: 0 !important;
+  font-size: 12.5px !important;
+  line-height: 17px !important;
+  color: rgba(235,247,252,.60) !important;
+  margin-bottom: 4px !important;
+}
+
+/* --- cartão de vidro do formulário --- */
+
+#app .login_content {
+  background: transparent !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 0 !important;
+  position: static !important;
+}
+
+#app .login_content .form {
+  position: static !important;
+}
+
+#app .login_content .form-content {
+  height: auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  top: 0 !important;
+  padding: 22px 22px 14px !important;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.055)) !important;
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 24px 48px -22px rgba(0,0,0,.7);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  box-sizing: border-box;
+}
+
+#app .login_content form {
+  width: 100% !important;
+  margin: 0 !important;
+  position: relative;
+}
+
+#app .login_content form br {
+  display: none;
+}
+
+#app .login_content .label {
+  position: static !important;
+  top: 0 !important;
+  display: block !important;
+  margin: 4px 2px 6px;
+  font-size: 10.5px !important;
+  line-height: 1 !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase;
+  color: rgba(235,247,252,.55) !important;
+  font-weight: 600 !important;
+  text-align: left !important;
+}
+
+#app .login_content .field {
+  width: 100% !important;
+  height: 46px !important;
+  margin: 0 0 14px !important;
+  padding: 0 14px !important;
+  box-sizing: border-box;
+  border: 1px solid rgba(255,255,255,.16) !important;
+  border-bottom: 1px solid rgba(255,255,255,.16) !important;
+  border-radius: 14px;
+  background: rgba(255,255,255,.06) !important;
+  color: #fff !important;
+  font-size: 15px !important;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.2);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+#app .login_content .field:focus {
+  border-color: rgba(109,224,250,.75) !important;
+  background: rgba(255,255,255,.10) !important;
+  box-shadow: 0 0 0 4px rgba(74,196,232,.16), inset 0 1px 2px rgba(0,0,0,.18) !important;
+  outline: none !important;
+}
+
+#app .login_content #username {
+  margin-bottom: 14px !important;
+}
+
+#app .login_content #password {
+  margin-bottom: 18px !important;
+  padding-right: 44px !important;
+}
+
+#app .login_content .border,
+#app .login_content .border_username {
+  display: none !important;
+}
+
+/* olho (posição vertical afinada por js/glass.js) */
+#app #login_eye {
+  top: auto;
+  right: 12px;
+  line-height: 0;
+  cursor: pointer;
+}
+
+#app #login_eye .login_icon {
+  width: 20px !important;
+  height: 20px !important;
+  opacity: .75;
+}
+
+#app #login_eye:hover .login_icon {
+  opacity: 1;
+}
+
+#app .login_content button.login {
+  height: 46px !important;
+  border-radius: 23px !important;
+  margin: 6px 0 14px !important;
+  background: linear-gradient(180deg, #2fa2c8 0%, #0f6184 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.25),
+    0 14px 28px -12px rgba(33,160,200,.55) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+  transition: filter .16s ease, transform .12s ease;
+}
+
+#app .login_content button.login:hover {
+  opacity: 1 !important;
+  filter: brightness(1.08);
+}
+
+#app .login_content button.login:active {
+  transform: scale(.985);
+}
+
+#app .rm_login {
+  margin-top: 12px !important;
+  text-align: center;
+}
+
+#app .rm_login input[type=checkbox] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 0 4px 0 0;
+  border-radius: 5px;
+  border: 1px solid rgba(255,255,255,.30);
+  background-color: rgba(255,255,255,.07);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+  vertical-align: -3px;
+  cursor: pointer;
+}
+
+#app .rm_login input[type=checkbox]:checked {
+  border-color: rgba(255,255,255,.5);
+  background-color: #2ba2c8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: 12px 12px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+#app #rm_login_check {
+  color: rgba(235,247,252,.7) !important;
+  font-size: 12px !important;
+  left: 6px !important;
+}
+
+#app .help {
+  color: rgba(235,247,252,.42) !important;
+  font-size: 10.5px !important;
+  margin-top: 6px !important;
+  padding-left: 0 !important;
+}
+
+#app .help > a {
+  color: #9be3f8 !important;
+}
+
+/* ---------- 3. Auditoria: stepper + progresso ---------- */
+
+#app .audit-page-content {
+  background: transparent;
+  height: 624px;
+  display: flex;
+  flex-direction: column;
+}
+
+#app .audit_cover {
+  background-color: transparent !important;
+  background-image: none !important;
+  height: 300px !important;
+}
+
+#app .step_cover {
+  background-color: transparent !important;
+  background-image: none !important;
+  height: auto !important;
+  padding-top: 46px !important;
+}
+
+#app .step_cover br {
+  display: none;
+}
+
+#app .step_cover .progress_logo {
+  width: 88px !important;
+  height: 88px !important;
+  margin-bottom: 22px !important;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,.35));
+}
+
+#app .step_cover > p {
+  color: rgba(235,247,252,.55) !important;
+  font-size: 11px !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase;
+  margin-bottom: 6px !important;
+}
+
+#app .step_cover > h3 {
+  font-size: 23px !important;
+  font-weight: 600 !important;
+  letter-spacing: -.01em;
+  padding-bottom: 10px !important;
+  color: #fff !important;
+}
+
+#app .indicator {
+  background: transparent !important;
+  height: auto !important;
+  flex: 1 1 auto;
+}
+
+#app .indicator .content {
+  color: rgba(235,247,252,.72) !important;
+}
+
+#app .indicator .content > p,
+#app .indicator .load_test {
+  color: rgba(235,247,252,.72) !important;
+}
+
+#app .indicator .rewiew_audit {
+  color: #fff !important;
+}
+
+#app .indicator .rewiew_audit > p {
+  color: rgba(235,247,252,.66) !important;
+}
+
+#app .indicator .rewiew_audit > p:nth-child(3) {
+  color: rgba(235,247,252,.5) !important;
+}
+
+#app .indicator .loader {
+  border: 3px solid rgba(255,255,255,.12) !important;
+  border-top-color: #6fd7f4 !important;
+  width: 84px !important;
+  height: 84px !important;
+}
+
+#app .indicator .btn {
+  height: 44px !important;
+  border-radius: 22px !important;
+  border: 1px solid rgba(255,255,255,.26) !important;
+  background: linear-gradient(180deg, #37a6c9 0%, #0e5d7e 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45),
+    0 14px 28px -14px rgba(40,170,210,.55) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+}
+
+/* ---------- 4. Resultados: barra de vidro clara + documento intacto ---------- */
+
+#app .res-container {
+  background-color: #fbfbfb !important;
+}
+
+#app .res-container .title-bar {
+  height: 54px !important;
+  background: rgba(251,251,251,.78) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  border-bottom: 1px solid rgba(16,79,105,.10);
+  box-shadow: none !important;
+}
+
+#app .res-container .res-title {
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  color: #0e4a65 !important;
+  letter-spacing: -.01em;
+  top: 0 !important;
+  display: flex;
+  align-items: center;
+}
+
+#app .res-container .icons_result {
+  width: auto !important;
+  right: 14px !important;
+  gap: 8px;
+  align-items: center;
+}
+
+#app .res-container .icon-col {
+  flex: 0 0 30px !important;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(16,79,105,.07);
+  border: 1px solid rgba(16,79,105,.14);
+}
+
+#app .res-container .title-icon {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+#app .res-container .result_network_span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 0 !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  color: #0e4a65 !important;
+}
+
+#app .res-container .content-title {
+  font-weight: 600 !important;
+  letter-spacing: .005em;
+}
+
+#app .res-container .rule {
+  border-color: rgba(16,79,105,.10) !important;
+}

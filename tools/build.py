@@ -23,6 +23,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_ORIG_ASAR = os.path.join(ROOT, "orig", "app.asar")
 DEFAULT_ORIG_PLIST = os.path.join(ROOT, "orig", "Info.plist")
 DEFAULT_ORIG_ICON = os.path.join(ROOT, "orig", "icon.icns")
+UI_DIR = os.path.join(ROOT, "ui")
 ELECTRON_APP = os.environ.get("ELECTRON_APP", os.path.join(ROOT, "work", "Electron.app"))
 KEYTAR_ARM64 = os.environ.get("KEYTAR_ARM64", os.path.join(ROOT, "work", "keytar.node"))
 PRODUCT = "TWG-Audit-Tool"
@@ -115,6 +116,37 @@ def patch_background(files):
             raise SystemExit(f"patch: esperava 1 ocorrencia, achei {n}: {old[:60]}")
         s = s.replace(old, new)
     files[key] = s.encode("utf-8")
+    return files
+
+
+def apply_glass(files):
+    """Inject the Liquid Glass stylesheet/script and enable native vibrancy on the main window."""
+    css_path = os.path.join(UI_DIR, "glass.css")
+    js_path = os.path.join(UI_DIR, "glass.js")
+    if not os.path.exists(css_path):
+        raise SystemExit("falta " + css_path)
+    files["css/glass.css"] = open(css_path, "rb").read()
+    if os.path.exists(js_path):
+        files["js/glass.js"] = open(js_path, "rb").read()
+    idx = files["index.html"].decode()
+    if "glass.css" not in idx:
+        anchor = "</head>"
+        if anchor not in idx:
+            raise SystemExit("index.html sem </head>")
+        inject = ('<link href="app://./css/glass.css" rel="stylesheet">'
+                  '<script defer src="app://./js/glass.js"></script>')
+        files["index.html"] = idx.replace(anchor, inject + anchor, 1).encode()
+    # native vibrancy na janela principal (S = BrowserWindow principal)
+    bg = files["background.js"].decode()
+    old = "S=new n.BrowserWindow({frame:!1,width:480,height:624,resizable:!1,icon:"
+    new = ('S=new n.BrowserWindow({frame:!1,width:480,height:624,resizable:!1,'
+           'transparent:!0,vibrancy:"hud",visualEffectState:"active",'
+           'backgroundColor:"#00000000",icon:')
+    if new not in bg:
+        if bg.count(old) != 1:
+            raise SystemExit("background.js: janela principal nao encontrada")
+        bg = bg.replace(old, new)
+    files["background.js"] = bg.encode()
     return files
 
 
@@ -223,6 +255,7 @@ def main():
     ap.add_argument("--orig-asar", default=DEFAULT_ORIG_ASAR)
     ap.add_argument("--orig-plist", default=DEFAULT_ORIG_PLIST)
     ap.add_argument("--orig-icon", default=DEFAULT_ORIG_ICON)
+    ap.add_argument("--no-glass", action="store_true", help="sem a camada Liquid Glass")
     ap.add_argument("--out", default=os.path.join(ROOT, "dist", PRODUCT + ".app"))
     ap.add_argument("--asar-out", default=os.path.join(ROOT, "dist", "app.asar"))
     a = ap.parse_args()
@@ -230,6 +263,8 @@ def main():
     files = read_asar(a.orig_asar)
     print(f"asar: {len(files)} ficheiros")
     files = patch_background(files)
+    if not a.no_glass:
+        files = apply_glass(files)
     if not os.path.exists(KEYTAR_ARM64):
         raise SystemExit("falta keytar arm64: " + KEYTAR_ARM64)
     files["node_modules/keytar/build/Release/keytar.node"] = open(KEYTAR_ARM64, "rb").read()
